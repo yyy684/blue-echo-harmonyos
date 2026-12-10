@@ -30,6 +30,16 @@ assert.equal(alternate.timelineId, 'alternate');
 assert.equal(alternate.trust, 8);
 console.log('正常：另一条时间线协力修复，羁绊 8 PASS');
 
+// 正常路径：不满足特定结局门槛时仍可主动关闭裂缝。
+let silence = StoryEngine.fresh();
+for (const id of ['arrival_market', 'market_follow', 'square_tower',
+  'lighthouse_stairs', 'tunnel_rescue', 'control_silent']) {
+  silence = take(silence, id);
+}
+assert.equal(silence.currentId, 'ending_silence');
+assert.deepEqual(silence.unlockedEndings, ['ending_silence']);
+console.log('正常：独自关闭裂缝，第三结局可达 PASS');
+
 // 边界：羁绊不足时拒绝选择，状态保持原样。
 let boundary = StoryEngine.fresh();
 for (const id of ['arrival_market', 'market_follow', 'square_keeper',

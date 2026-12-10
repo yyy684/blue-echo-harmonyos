@@ -73,7 +73,7 @@ tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 
 ## 测试
 
-在本机环境运行 `powershell -File tools/test-story.ps1`。6 项逻辑测试通过，涵盖主时间线结局、平行时间线结局、数值门槛、时间线门槛、异常输入与重玩保留图鉴。模拟器上执行 `aa force-stop com.example.dazuoye` 后重新打开，首页恢复“羁绊 02”，剧情页恢复“桥下的选择”（探索 2/12），见上方两张重启截图。
+在本机环境运行 `powershell -File tools/test-story.ps1`。7 项逻辑测试通过，涵盖三个结局、数值门槛、时间线门槛、异常输入与重玩保留图鉴。模拟器上执行 `aa force-stop com.example.dazuoye` 后重新打开，首页恢复“羁绊 02”，剧情页恢复“桥下的选择”（探索 2/12），见上方两张重启截图。
 
 ## 课程交付
 
