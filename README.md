@@ -30,10 +30,13 @@
 3. 连接 HarmonyOS 真机，或在 Device Manager 启动兼容的模拟器。
 4. 选择 `entry` 模块并点击 Run，进入首页后点击“开始探索”。
 
-也可以在已配置 Hvigor 环境的终端中构建：
+也可以在本机 PowerShell 中设置 DevEco Studio 的 SDK 和 JBR 路径后构建；路径按实际安装位置修改：
 
 ```powershell
-hvigorw assembleHap --mode module -p product=default -p module=entry@default --no-daemon
+$env:DEVECO_SDK_HOME = 'D:\huawei\DevEco Studio\sdk'
+$env:JAVA_HOME = 'D:\huawei\DevEco Studio\jbr'
+$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+& 'D:\huawei\DevEco Studio\tools\hvigor\bin\hvigorw.bat' assembleHap --mode module -p product=default -p module=entry@default --no-daemon
 ```
 
 当前工程已在本机完成 HAP 构建、剧情逻辑测试及模拟器运行。设备运行与重启恢复证据见下方截图。
