@@ -2,14 +2,15 @@
 
 《蓝焰回声》是《移动应用开发基础》期末大作业主题一的 HarmonyOS 互动剧情应用。玩家以金克丝的第一人称进入一条架空支线：祖安出现时间裂缝，她在主时间线与另一条时间线之间作出选择，遇见人生不同的 Powder。玩家的行动会改变线索、羁绊、场景和最终结局。
 
-这是基于《双城之战》人物的非官方同人练习。剧情文本、交互逻辑和界面由本项目创作，仓库不使用动画截图、官方音乐或美术素材。项目由吴锐（20240313134，24物联1班）独立完成。
+这是基于《双城之战》人物的非官方同人练习。剧情文本、交互逻辑和界面由本项目创作，仓库不使用动画截图、官方音乐或美术素材。项目由吴锐（20240313134，24物联1班，GitHub：`yyy684`）独立完成。仓库地址：[yyy684/blue-echo-harmonyos](https://github.com/yyy684/blue-echo-harmonyos)。
 
 ## 功能
 
-- 12 个剧情节点，包含主时间线和平行时间线的独立场景。
+- 15 个剧情节点，包含主时间线和平行时间线的独立场景。
 - 选项改变线索、羁绊、剧情旗标与当前时间线；条件不足时显示锁定原因。
-- 3 个结局：主时间线公开真相、平行时间线协力修复、独自关闭裂缝。
-- 每次有效选择后通过 ArkData Preferences 自动保存；关闭并重启后恢复当前节点与数值。
+- 4 张可收集线索卡。玩家在调查板选择两张卡组成推论，解锁隐藏实验室或协作工坊。
+- 4 个结局：主时间线公开真相、平行时间线协力修复、独自关闭裂缝、保留两个世界之间的门。
+- 每次有效选择或推论后通过 ArkData Preferences 自动保存；关闭并重启后恢复剧情、线索卡和推论。
 - 结局图鉴记录已发现结局；开始新周目时保留图鉴。
 - 对无效选择、缺失剧情节点、损坏存档和保存失败提供处理。
 
@@ -46,17 +47,19 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 ```text
 entry/src/main/ets/
 ├─ data/StoryContent.ts       双时间线剧情与选项数据
+├─ data/ClueContent.ts        线索卡与推论配方
 ├─ model/StoryModel.ts        场景、选项、存档接口
 ├─ service/StoryEngine.ts     条件判断、状态转移、存档校验
 ├─ service/StoryRepository.ts Preferences 持久化
-└─ pages/                    首页、剧情页、结局档案页
+└─ pages/                    首页、剧情页、调查板、结局档案页
 docs/软件需求说明书.md           功能、架构和接口设计
+docs/迭代记录.md                 功能变化、提交与验证证据
 tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 ```
 
 ## 运行截图与录屏
 
-以下截图均来自最终工程 `com.example.dazuoye` 在 HarmonyOS 模拟器中的实际运行：
+以下截图来自工程 `com.example.dazuoye` 在 HarmonyOS 模拟器中的实际运行。01～12 为首版，13～18 为本轮迭代：
 
 | 画面 | 证据 |
 | --- | --- |
@@ -68,12 +71,18 @@ tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 | 平行时间线结局 | [10-ending.jpeg](screenshots/10-ending.jpeg) |
 | 结局图鉴 | [11-archive.jpeg](screenshots/11-archive.jpeg) |
 | 强制关闭重启后 | [04-restored-home.jpeg](screenshots/04-restored-home.jpeg)、[05-restored-story.jpeg](screenshots/05-restored-story.jpeg) |
+| 收集两条线索 | [13-board-collected.jpeg](screenshots/13-board-collected.jpeg) |
+| 组合稳定方案 | [14-board-deduction.jpeg](screenshots/14-board-deduction.jpeg) |
+| 重启恢复推论 | [15-restored-investigation.jpeg](screenshots/15-restored-investigation.jpeg) |
+| 调查板专属场景 | [16-exclusive-workshop.jpeg](screenshots/16-exclusive-workshop.jpeg) |
+| 第四结局条件选择 | [17-bridge-choice.jpeg](screenshots/17-bridge-choice.jpeg) |
+| 第四结局 | [18-bridge-ending.jpeg](screenshots/18-bridge-ending.jpeg) |
 
-实际操作录屏：[观看模拟器运行视频](screenshots/blue-echo-demo.mp4)。视频依次展示首页、剧情选择、平行时间线、结局档案及重新启动后的进度恢复。
+新增功能录屏：[观看线索推理与第四结局](screenshots/blue-echo-investigation.mp4)。视频展示已收集线索的组合、专属场景、第四结局及重启恢复。首版流程录屏：[观看初版模拟器运行视频](screenshots/blue-echo-demo.mp4)。
 
 ## 测试
 
-在本机环境运行 `powershell -File tools/test-story.ps1`。7 项逻辑测试通过，涵盖三个结局、数值门槛、时间线门槛、异常输入与重玩保留图鉴。模拟器上执行 `aa force-stop com.example.dazuoye` 后重新打开，首页恢复“羁绊 02”，剧情页恢复“桥下的选择”（探索 2/12），见上方两张重启截图。
+在本机环境运行 `powershell -File tools/test-story.ps1`。10 组逻辑测试通过，涵盖四个结局、推论门槛、数值门槛、时间线门槛、异常输入、旧版存档迁移与重玩保留图鉴。模拟器上实际收集了 Powder 的笔记和艾克校准器，组合成双世界稳定方案，进入协作工坊并到达第四结局。强制关闭并重新打开后，首页恢复了 2 张线索卡和 1 条推论，见上方截图。[详细测试记录](docs/测试记录.md)。
 
 ## 课程交付
 
