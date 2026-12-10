@@ -3,7 +3,7 @@ import { common } from '@kit.AbilityKit';
 import { StoryState } from '../model/StoryModel';
 import { StoryEngine } from './StoryEngine';
 
-const STORE_NAME: string = 'fog_harbor_progress';
+const STORE_NAME: string = 'blue_echo_progress';
 const SAVE_KEY: string = 'story_state_v1';
 
 export class StoryRepository {
