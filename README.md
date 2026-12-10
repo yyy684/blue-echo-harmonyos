@@ -2,7 +2,7 @@
 
 《蓝焰回声》是《移动应用开发基础》期末大作业主题一的 HarmonyOS 互动剧情应用。玩家以金克丝的第一人称进入一条架空支线：祖安出现时间裂缝，她在主时间线与另一条时间线之间作出选择，遇见人生不同的 Powder。玩家的行动会改变线索、羁绊、场景和最终结局。
 
-这是基于《双城之战》人物的非官方同人练习。剧情文本、交互逻辑和界面由本项目创作，仓库不使用动画截图、官方音乐或美术素材。项目由吴锐（20240313134，24物联1班，GitHub：`yyy684`）独立完成。仓库地址：[yyy684/blue-echo-harmonyos](https://github.com/yyy684/blue-echo-harmonyos)。
+这是基于《双城之战》人物的非官方同人练习。剧情文本、交互逻辑和界面由本项目创作，仓库不使用动画截图、官方音乐或美术素材。封面与涂鸦边框使用生成式工具辅助绘制，页面布局及交互由项目代码实现。项目由吴锐（20240313134，24物联1班，GitHub：`yyy684`）独立完成。仓库地址：[yyy684/blue-echo-harmonyos](https://github.com/yyy684/blue-echo-harmonyos)。
 
 ## 功能
 
@@ -59,7 +59,7 @@ tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 
 ## 运行截图与录屏
 
-以下截图来自工程 `com.example.dazuoye` 在 HarmonyOS 模拟器中的实际运行。01～12 为首版，13～18 为本轮迭代：
+以下截图来自工程 `com.example.dazuoye` 在 HarmonyOS 模拟器中的实际运行。01～12 为首版，13～18 为调查板迭代，19～22 为涂鸦风视觉迭代：
 
 | 画面 | 证据 |
 | --- | --- |
@@ -77,8 +77,12 @@ tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 | 调查板专属场景 | [16-exclusive-workshop.jpeg](screenshots/16-exclusive-workshop.jpeg) |
 | 第四结局条件选择 | [17-bridge-choice.jpeg](screenshots/17-bridge-choice.jpeg) |
 | 第四结局 | [18-bridge-ending.jpeg](screenshots/18-bridge-ending.jpeg) |
+| 涂鸦风首页 | [19-graffiti-home.jpeg](screenshots/19-graffiti-home.jpeg) |
+| 手记式剧情页 | [20-graffiti-story.jpeg](screenshots/20-graffiti-story.jpeg) |
+| 涂鸦调查板 | [21-graffiti-board.jpeg](screenshots/21-graffiti-board.jpeg) |
+| 涂鸦结局图鉴 | [22-graffiti-archive.jpeg](screenshots/22-graffiti-archive.jpeg) |
 
-新增功能录屏：[观看线索推理与第四结局](screenshots/blue-echo-investigation.mp4)。视频展示已收集线索的组合、专属场景、第四结局及重启恢复。首版流程录屏：[观看初版模拟器运行视频](screenshots/blue-echo-demo.mp4)。
+当前界面录屏：[观看涂鸦风四页操作](screenshots/blue-echo-graffiti-ui.mp4)。调查板功能录屏：[观看线索推理与第四结局](screenshots/blue-echo-investigation.mp4)。首版流程录屏：[观看初版模拟器运行视频](screenshots/blue-echo-demo.mp4)。三段视频分别对应仓库中的三个开发阶段。
 
 ## 测试
 
