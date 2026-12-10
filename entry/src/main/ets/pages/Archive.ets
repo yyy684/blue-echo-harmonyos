@@ -44,7 +44,7 @@ struct Archive {
           Text('每一条时间线，\n都有另一种可能。')
             .fontSize(31).fontWeight(FontWeight.Bold).fontColor('#F2F5FA')
             .width('100%').margin({ top: 22, bottom: 6 })
-          Text(`已解锁 ${this.state.unlockedEndings.length} / 3 个结局`)
+          Text(`已解锁 ${this.state.unlockedEndings.length} / ${StoryEngine.endingCount()} 个结局`)
             .fontSize(13).fontColor('#7BE1D1').width('100%')
             .margin({ bottom: 13 })
           ForEach(STORY_SCENES.filter((item: StoryScene) => item.ending),

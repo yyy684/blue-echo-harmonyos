@@ -2,6 +2,8 @@ import { promptAction, router } from '@kit.ArkUI';
 import { StoryChoice, StoryScene, StoryState } from '../model/StoryModel';
 import { StoryEngine } from '../service/StoryEngine';
 import { StoryRepository } from '../service/StoryRepository';
+import { CLUES, DEDUCTIONS } from '../data/ClueContent';
+import { STORY_SCENES } from '../data/StoryContent';
 
 @Entry
 @Component
@@ -74,8 +76,12 @@ struct Story {
         Blank()
         Text('蓝焰回声').fontSize(14).fontWeight(FontWeight.Medium).fontColor('#F2F5FA')
         Blank()
-        Text('档案').fontSize(13).fontColor('#7BE1D1')
-          .onClick(() => { router.pushUrl({ url: 'pages/Archive' }); })
+        Row({ space: 14 }) {
+          Text('调查板').fontSize(13).fontColor('#7BE1D1')
+            .onClick(() => { router.pushUrl({ url: 'pages/Board' }); })
+          Text('图鉴').fontSize(13).fontColor('#7BE1D1')
+            .onClick(() => { router.pushUrl({ url: 'pages/Archive' }); })
+        }
       }.width('100%').padding({ left: 24, right: 24, top: 18, bottom: 18 })
 
       Scroll() {
@@ -100,8 +106,11 @@ struct Story {
             Text(`线索  ${this.state.insight}`).fontSize(12).fontColor('#7BE1D1')
             Text(`羁绊  ${this.state.trust}`).fontSize(12).fontColor('#E8A79C')
             Blank()
-            Text(`探索 ${this.state.visited.length}/12`).fontSize(12).fontColor('#9EACC3')
+            Text(`探索 ${this.state.visited.length}/${STORY_SCENES.length}`).fontSize(12).fontColor('#9EACC3')
           }.width('100%').margin({ top: 32, bottom: 24 })
+
+          Text(`线索卡 ${this.state.clues.length}/${CLUES.length}  ·  推论 ${this.state.deductions.length}/${DEDUCTIONS.length}`)
+            .fontSize(12).fontColor('#A9B9EF').width('100%').margin({ bottom: 18 })
 
           Text((StoryEngine.scene(this.state.currentId) as StoryScene).narrative)
             .fontSize(17).lineHeight(30).fontColor('#E4EBF4')

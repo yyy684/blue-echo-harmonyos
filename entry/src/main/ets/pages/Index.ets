@@ -2,6 +2,7 @@ import { router } from '@kit.ArkUI';
 import { StoryState } from '../model/StoryModel';
 import { StoryEngine } from '../service/StoryEngine';
 import { StoryRepository } from '../service/StoryRepository';
+import { CLUES, DEDUCTIONS } from '../data/ClueContent';
 
 @Component
 struct HomeMetric {
@@ -75,8 +76,21 @@ struct Index {
 
         Row() {
           Column({ space: 6 }) {
+            Text('裂缝调查板').fontSize(19).fontWeight(FontWeight.Bold).fontColor('#F2F5FA')
+            Text(`${this.state.clues.length} / ${CLUES.length} 条线索 · ${this.state.deductions.length} / ${DEDUCTIONS.length} 条推论`)
+              .fontSize(12).fontColor('#9EACC3')
+          }.alignItems(HorizontalAlign.Start)
+          Blank()
+          Text('推理  →').fontSize(14).fontColor('#7BE1D1')
+        }
+        .width('100%').padding({ top: 27, bottom: 27, left: 22, right: 22 })
+        .backgroundColor('#1D3044').borderRadius(18).margin({ top: 16 })
+        .onClick(() => { router.pushUrl({ url: 'pages/Board' }); })
+
+        Row() {
+          Column({ space: 6 }) {
             Text('时间线档案').fontSize(19).fontWeight(FontWeight.Bold).fontColor('#F2F5FA')
-            Text(`${this.state.unlockedEndings.length} / 3 个结局已解锁`)
+            Text(`${this.state.unlockedEndings.length} / ${StoryEngine.endingCount()} 个结局已解锁`)
               .fontSize(12).fontColor('#9EACC3')
           }.alignItems(HorizontalAlign.Start)
           Blank()

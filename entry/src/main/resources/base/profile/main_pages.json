@@ -2,6 +2,7 @@
   "src": [
     "pages/Index",
     "pages/Story",
-    "pages/Archive"
+    "pages/Archive",
+    "pages/Board"
   ]
 }
