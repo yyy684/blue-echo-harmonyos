@@ -8,9 +8,27 @@ export interface StoryChoice {
   requireInsight?: number;
   requireTrust?: number;
   requireFlag?: string;
+  requireDeduction?: string;
   requireTimeline?: string;
   setFlag?: string;
   setTimeline?: string;
+  grantClue?: string;
+}
+
+export interface ClueDefinition {
+  id: string;
+  title: string;
+  source: string;
+  description: string;
+  accent: string;
+}
+
+export interface DeductionDefinition {
+  id: string;
+  title: string;
+  description: string;
+  clueIds: string[];
+  requiredTimeline: string;
 }
 
 export interface StoryScene {
@@ -33,6 +51,8 @@ export interface StoryState {
   flags: string[];
   visited: string[];
   decisions: string[];
+  clues: string[];
+  deductions: string[];
   unlockedEndings: string[];
   updatedAt: number;
 }
