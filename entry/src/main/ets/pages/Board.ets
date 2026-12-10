@@ -61,22 +61,22 @@ struct Board {
   private clueCard(clue: ClueDefinition) {
     Column({ space: 9 }) {
       Row() {
-        Text(this.state.clues.includes(clue.id) ? clue.source : '尚未发现')
+        Text(this.state.clues.includes(clue.id) ? `✦  ${clue.source}` : '✕  尚未发现')
           .fontSize(11).letterSpacing(1).fontColor(clue.accent)
         Blank()
         Text(this.selected.includes(clue.id) ? '● 已选择' :
           this.state.clues.includes(clue.id) ? '点击选择' : '锁')
           .fontSize(11).fontColor(this.selected.includes(clue.id) ? '#7BE1D1' : '#8492A7')
       }.width('100%')
-      Text(this.state.clues.includes(clue.id) ? clue.title : '未知线索')
+      Text(this.state.clues.includes(clue.id) ? clue.title : '被涂掉的线索')
         .fontSize(20).fontWeight(FontWeight.Bold).fontColor('#F2F5FA').width('100%')
       Text(this.state.clues.includes(clue.id) ? clue.description : '沿着不同的选择探索两座祖安。')
         .fontSize(12).lineHeight(20).fontColor('#9EACC3').width('100%')
     }
     .width('100%').padding(19).margin({ bottom: 12 })
-    .backgroundColor(this.selected.includes(clue.id) ? '#24445A' : '#1D3044')
-    .border({ width: 2, color: this.selected.includes(clue.id) ? '#7BE1D1' : '#1D3044' })
-    .borderRadius(18)
+    .backgroundColor(this.selected.includes(clue.id) ? '#264052' : '#1C293D')
+    .border({ width: this.selected.includes(clue.id) ? 2 : 1, color: this.state.clues.includes(clue.id) ? clue.accent : '#455064' })
+    .borderRadius(12)
     .onClick(() => { this.toggleClue(clue.id); })
   }
 
@@ -84,7 +84,7 @@ struct Board {
   private deductionCard(deduction: DeductionDefinition) {
     Row() {
       Column({ space: 7 }) {
-        Text(this.state.deductions.includes(deduction.id) ? deduction.title : '尚未形成的推论')
+        Text(this.state.deductions.includes(deduction.id) ? `✓  ${deduction.title}` : '？  尚未形成的推论')
           .fontSize(16).fontWeight(FontWeight.Medium).fontColor('#F2F5FA').width('100%')
         Text(this.state.deductions.includes(deduction.id) ? deduction.description :
           '选择两条相关线索，在上方连接。')
@@ -94,30 +94,38 @@ struct Board {
         .fontSize(19).fontColor('#7BE1D1').margin({ left: 14 })
     }
     .width('100%').padding(19).margin({ bottom: 12 })
-    .backgroundColor('#17263A').borderRadius(18)
+    .backgroundColor(this.state.deductions.includes(deduction.id) ? '#203F49' : '#1B2538')
+    .border({ width: 1, color: this.state.deductions.includes(deduction.id) ? '#75DFDC' : '#455064' })
+    .borderRadius(12)
   }
 
   build() {
-    Column() {
+    Stack() {
+      Image($r('app.media.graffiti_edge'))
+        .width('100%').height('100%').objectFit(ImageFit.Fill).opacity(0.28)
+        .rotate({ angle: 180 })
+      Column() {
       Row() {
         Text('←').fontSize(25).fontColor('#F2F5FA').onClick(() => { router.back(); })
         Blank()
-        Text('裂缝调查板').fontSize(15).fontColor('#F2F5FA')
+        Text('✕ 裂缝调查板').fontSize(15).fontColor('#75DFDC')
         Blank()
         Text('  ')
       }.width('100%').padding({ left: 24, right: 24, top: 18, bottom: 18 })
 
       Scroll() {
         Column({ space: 0 }) {
-          Text('CONNECT THE ECHOES').fontSize(11).letterSpacing(2)
+          Text('JINX / CONNECT THE ECHOES').fontSize(11).letterSpacing(2)
             .fontColor('#7BE1D1').width('100%').margin({ top: 22 })
-          Text('让线索连成另一种可能。')
+          Text('把碎片钉在一起。')
             .fontSize(28).fontWeight(FontWeight.Bold).fontColor('#F2F5FA')
             .width('100%').margin({ top: 14 })
+          Text('✕  →  ✦   两张线索，一条新路')
+            .fontSize(12).fontColor('#EE88CA').width('100%').margin({ top: 12 })
           Text(`已发现 ${this.state.clues.length} / ${CLUES.length} 条线索  ·  已完成 ${this.state.deductions.length} / ${DEDUCTIONS.length} 条推论`)
             .fontSize(12).fontColor('#A9B9EF').width('100%').margin({ top: 15, bottom: 29 })
 
-          Text('线索卡片').fontSize(15).fontWeight(FontWeight.Medium)
+          Text('01 / 线索卡片').fontSize(15).fontWeight(FontWeight.Medium)
             .fontColor('#F2F5FA').width('100%').margin({ bottom: 15 })
           ForEach(CLUES, (clue: ClueDefinition) => { this.clueCard(clue) },
             (clue: ClueDefinition) => clue.id)
@@ -128,10 +136,10 @@ struct Board {
             .margin({ top: 11, bottom: 15 })
           Button('连接线索，形成推论  →')
             .width('100%').height(54).fontSize(16).fontWeight(FontWeight.Medium)
-            .fontColor('#122132').backgroundColor('#7BE1D1').borderRadius(16)
+            .fontColor('#122132').backgroundColor('#75DFDC').borderRadius(12)
             .onClick(() => { this.combine(); })
 
-          Text('推论记录').fontSize(15).fontWeight(FontWeight.Medium)
+          Text('02 / 推论记录').fontSize(15).fontWeight(FontWeight.Medium)
             .fontColor('#F2F5FA').width('100%').margin({ top: 37, bottom: 15 })
           ForEach(DEDUCTIONS, (deduction: DeductionDefinition) => { this.deductionCard(deduction) },
             (deduction: DeductionDefinition) => deduction.id)
@@ -139,6 +147,7 @@ struct Board {
             .fontSize(11).fontColor('#71829B').width('100%').margin({ top: 12, bottom: 38 })
         }.width('100%').padding({ left: 24, right: 24 })
       }.layoutWeight(1).width('100%')
-    }.width('100%').height('100%').backgroundColor('#101A2B')
+      }.width('100%').height('100%')
+    }.width('100%').height('100%').backgroundColor('#0C1222')
   }
 }
