@@ -1,0 +1,77 @@
+# 蓝焰回声
+
+《蓝焰回声》是《移动应用开发基础》期末大作业主题一的 HarmonyOS 互动剧情应用。玩家以金克丝的第一人称进入一条架空支线：祖安出现时间裂缝，她在主时间线与另一条时间线之间作出选择，遇见人生不同的 Powder。玩家的行动会改变线索、羁绊、场景和最终结局。
+
+这是基于《双城之战》人物的非官方同人练习。剧情文本、交互逻辑和界面由本项目创作，仓库不使用动画截图、官方音乐或美术素材。项目由吴锐（20240313134，24物联1班）独立完成。
+
+## 功能
+
+- 12 个剧情节点，包含主时间线和平行时间线的独立场景。
+- 选项改变线索、羁绊、剧情旗标与当前时间线；条件不足时显示锁定原因。
+- 3 个结局：主时间线公开真相、平行时间线协力修复、独自关闭裂缝。
+- 每次有效选择后通过 ArkData Preferences 自动保存；关闭并重启后恢复当前节点与数值。
+- 结局图鉴记录已发现结局；开始新周目时保留图鉴。
+- 对无效选择、缺失剧情节点、损坏存档和保存失败提供处理。
+
+## 开发环境
+
+| 项目 | 配置 |
+| --- | --- |
+| IDE | DevEco Studio 5.0.13.240 |
+| SDK | HarmonyOS SDK 5.0.5.165，API 17 |
+| 兼容 API | API 17 及以上（当前工程配置） |
+| 模型与语言 | Stage 模型、ArkTS、ArkUI |
+| 数据存储 | ArkData Preferences |
+
+## 运行方式
+
+1. 使用 DevEco Studio 打开克隆后的仓库根目录。
+2. 等待工程同步，在 DevEco Studio 中按设备要求配置调试签名。
+3. 连接 HarmonyOS 真机，或在 Device Manager 启动兼容的模拟器。
+4. 选择 `entry` 模块并点击 Run，进入首页后点击“开始探索”。
+
+也可以在已配置 Hvigor 环境的终端中构建：
+
+```powershell
+hvigorw assembleHap --mode module -p product=default -p module=entry@default --no-daemon
+```
+
+当前工程已在本机完成 HAP 构建、剧情逻辑测试及模拟器运行。设备运行与重启恢复证据见下方截图。
+
+## 项目结构
+
+```text
+entry/src/main/ets/
+├─ data/StoryContent.ts       双时间线剧情与选项数据
+├─ model/StoryModel.ts        场景、选项、存档接口
+├─ service/StoryEngine.ts     条件判断、状态转移、存档校验
+├─ service/StoryRepository.ts Preferences 持久化
+└─ pages/                    首页、剧情页、结局档案页
+docs/软件需求说明书.md           功能、架构和接口设计
+tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
+```
+
+## 运行截图与录屏
+
+以下截图均来自最终工程 `com.example.dazuoye` 在 HarmonyOS 模拟器中的实际运行：
+
+| 画面 | 证据 |
+| --- | --- |
+| 首页 | [01-home.jpeg](screenshots/01-home.jpeg) |
+| 剧情序章 | [02-story.jpeg](screenshots/02-story.jpeg) |
+| 时间线分岔 | [06-square.jpeg](screenshots/06-square.jpeg) |
+| 平行时间线中的 Powder | [07-alternate.jpeg](screenshots/07-alternate.jpeg) |
+| 终章条件选择 | [09-control.jpeg](screenshots/09-control.jpeg) |
+| 平行时间线结局 | [10-ending.jpeg](screenshots/10-ending.jpeg) |
+| 结局图鉴 | [11-archive.jpeg](screenshots/11-archive.jpeg) |
+| 强制关闭重启后 | [04-restored-home.jpeg](screenshots/04-restored-home.jpeg)、[05-restored-story.jpeg](screenshots/05-restored-story.jpeg) |
+
+实际操作录屏：[观看模拟器运行视频](screenshots/blue-echo-demo.mp4)。视频依次展示首页、剧情选择、平行时间线、结局档案及重新启动后的进度恢复。
+
+## 测试
+
+在本机环境运行 `powershell -File tools/test-story.ps1`。6 项逻辑测试通过，涵盖主时间线结局、平行时间线结局、数值门槛、时间线门槛、异常输入与重玩保留图鉴。模拟器上执行 `aa force-stop com.example.dazuoye` 后重新打开，首页恢复“羁绊 02”，剧情页恢复“桥下的选择”（探索 2/12），见上方两张重启截图。
+
+## 课程交付
+
+在学习通作业答案处同时填写**仓库完整 URL**和本人 GitHub 用户名 **yyy684**。评分标准规定缺少任一项，整个期末大作业记 0 分。
