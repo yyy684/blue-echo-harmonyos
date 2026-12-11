@@ -127,3 +127,16 @@ const replay = StoryEngine.fresh(truth);
 assert.equal(replay.currentId, 'arrival');
 assert.deepEqual(replay.unlockedEndings, ['ending_truth']);
 console.log('恢复：新周目保留结局图鉴 PASS');
+
+// 异常：字段虽为合法 JSON，也不能让无效标记或伪造推论解锁剧情。
+for (const damaged of [
+  { ...truth, flags: ['unknown_flag'] },
+  { ...truth, visited: ['arrival'] },
+  { ...truth, unlockedEndings: ['not_an_ending'] },
+  { ...alternate, deductions: ['coordinate'] },
+  { ...alternate, clues: ['powder_note', 'powder_note'] }
+]) {
+  assert.equal(StoryEngine.restore(JSON.stringify(damaged)).currentId, 'arrival');
+}
+assert.deepEqual(StoryEngine.restore(JSON.stringify(truth)), truth);
+console.log('异常：无效标记、访问记录、图鉴和伪造推论被拒绝 PASS');

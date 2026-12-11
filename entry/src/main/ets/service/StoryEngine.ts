@@ -116,16 +116,50 @@ export class StoryEngine {
         !['undecided', 'main', 'alternate'].includes(state.timelineId) || !Number.isInteger(state.insight) ||
         !Number.isInteger(state.trust) || !Array.isArray(state.flags) ||
         !Array.isArray(state.visited) || !Array.isArray(state.decisions) ||
-        !Array.isArray(state.unlockedEndings)) {
+        !Array.isArray(state.unlockedEndings) || !Number.isFinite(state.updatedAt)) {
         return StoryEngine.fresh();
       }
       if (state.insight < 0 || state.insight > 9 || state.trust < 0 || state.trust > 9) {
         return StoryEngine.fresh();
       }
-      const clues: string[] = Array.isArray(state.clues) ?
-        state.clues.filter((id: string) => CLUES.some((clue) => clue.id === id)) : [];
-      const deductions: string[] = Array.isArray(state.deductions) ?
-        state.deductions.filter((id: string) => DEDUCTIONS.some((item) => item.id === id)) : [];
+      const knownFlags: string[] = [];
+      const knownChoices: string[] = [];
+      STORY_SCENES.forEach((scene: StoryScene) => scene.choices.forEach((choice: StoryChoice) => {
+        knownChoices.push(choice.id);
+        if (choice.setFlag !== undefined) {
+          knownFlags.push(choice.setFlag);
+        }
+      }));
+      const validIds = (ids: string[], exists: (id: string) => boolean): boolean =>
+        ids.every((id: string) => typeof id === 'string' && exists(id)) &&
+        ids.every((id: string, index: number) => ids.indexOf(id) === index);
+      if (!validIds(state.flags, (id: string) => knownFlags.includes(id)) ||
+        !validIds(state.visited, (id: string) => StoryEngine.scene(id) !== undefined) ||
+        !state.visited.includes(state.currentId) ||
+        !state.decisions.every((id: string) => typeof id === 'string' && knownChoices.includes(id)) ||
+        !validIds(state.unlockedEndings, (id: string) => {
+          const scene = StoryEngine.scene(id);
+          return scene !== undefined && scene.ending === true;
+        })) {
+        return StoryEngine.fresh();
+      }
+      const current = StoryEngine.scene(state.currentId) as StoryScene;
+      if (current.ending && !state.unlockedEndings.includes(current.id)) {
+        return StoryEngine.fresh();
+      }
+      // 首版存档没有调查板字段；保留其剧情进度，其余存档必须通过完整校验。
+      const clues: string[] = state.clues === undefined ? [] : state.clues;
+      const deductions: string[] = state.deductions === undefined ? [] : state.deductions;
+      if (!Array.isArray(clues) || !Array.isArray(deductions) ||
+        !validIds(clues, (id: string) => CLUES.some((clue) => clue.id === id)) ||
+        !validIds(deductions, (id: string) => DEDUCTIONS.some((item) => item.id === id)) ||
+        !deductions.every((id: string) => {
+          const item = DEDUCTIONS.find((deduction) => deduction.id === id) as typeof DEDUCTIONS[0];
+          return item.requiredTimeline === state.timelineId &&
+            item.clueIds.every((clueId: string) => clues.includes(clueId));
+        })) {
+        return StoryEngine.fresh();
+      }
       return { ...state, clues, deductions };
     } catch (_) {
       return StoryEngine.fresh();

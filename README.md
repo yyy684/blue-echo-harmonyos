@@ -55,6 +55,8 @@ entry/src/main/ets/
 docs/软件需求说明书.md           功能、架构和接口设计
 docs/迭代记录.md                 功能变化、提交与验证证据
 tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
+tests/storyGraph.test.cjs     全剧情分支与结局可达性检查
+tests/storyRepository.test.cjs Preferences 写入失败 Mock 测试
 ```
 
 ## 运行截图与录屏
@@ -81,12 +83,13 @@ tests/storyEngine.test.cjs    正常、边界和异常逻辑测试
 | 手记式剧情页 | [20-graffiti-story.jpeg](screenshots/20-graffiti-story.jpeg) |
 | 涂鸦调查板 | [21-graffiti-board.jpeg](screenshots/21-graffiti-board.jpeg) |
 | 涂鸦结局图鉴 | [22-graffiti-archive.jpeg](screenshots/22-graffiti-archive.jpeg) |
+| 本轮修改后强制关闭、重启并继续剧情 | [23-restored-ending-after-fix.jpeg](screenshots/23-restored-ending-after-fix.jpeg) |
 
 当前界面录屏：[观看涂鸦风四页操作](screenshots/blue-echo-graffiti-ui.mp4)。调查板功能录屏：[观看线索推理与第四结局](screenshots/blue-echo-investigation.mp4)。首版流程录屏：[观看初版模拟器运行视频](screenshots/blue-echo-demo.mp4)。三段视频分别对应仓库中的三个开发阶段。
 
 ## 测试
 
-在本机环境运行 `powershell -File tools/test-story.ps1`。10 组逻辑测试通过，涵盖四个结局、推论门槛、数值门槛、时间线门槛、异常输入、旧版存档迁移与重玩保留图鉴。模拟器上实际收集了 Powder 的笔记和艾克校准器，组合成双世界稳定方案，进入协作工坊并到达第四结局。强制关闭并重新打开后，首页恢复了 2 张线索卡和 1 条推论，见上方截图。[详细测试记录](docs/测试记录.md)。
+在本机环境运行 `powershell -File tools/test-story.ps1`。15 组测试通过：原有四结局、条件门槛与旧存档迁移测试之外，新增异常存档校验、138 个可达状态的全分支检查，以及 Preferences 写入和落盘失败的 Mock 测试。模拟器上实际收集了 Powder 的笔记和艾克校准器，组合成双世界稳定方案，进入协作工坊并到达第四结局。本轮修改后再次强制关闭并启动应用，结局 01、线索 7、线索卡 2 张及推论 1 条均恢复，见上方截图。[详细测试记录](docs/测试记录.md)。
 
 ## 课程交付
 
